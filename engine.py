@@ -50,9 +50,14 @@ def print_map(land, bots):
                 line += str(land[y][x])
         print(line)
 
+bots = [Bot(1, 4, 4, "RIGHT"), Bot(2, 19, 4, "UP")]
+for bot in bots:
+    give_start_land(land, bot.id, bot.x, bot.y)
 
-give_start_land(land, 1, 4, 4)
-give_start_land(land, 2, 19, 4)
-print(land[4][4])
-print(land[0][0])
-print_map(land)
+for tick in range(1, 7):
+    print(f"--- tick {tick}")
+    for bot in bots:
+        if bot.alive:
+            bot.move(bot.direction)
+
+print_map(land, bots)
