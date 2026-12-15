@@ -6,6 +6,7 @@ land = [[0] * W for _ in range(H)]
 DIRS = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}
 
 class Bot:
+    # Everything about bots.
     def __init__(self, bot_id, x, y, direction):
         self.id = bot_id
         self.x = x
@@ -13,6 +14,18 @@ class Bot:
         self.direction = direction
         self.alive = True
 
+    def move(self, direction):
+        # Move the bot in the given direction.
+        self.direction = direction
+        dx, dy = DIRS[direction]
+        nx = self.x + dx
+        ny = self.y + dy
+        if nx < 0 or nx >= W or ny < 0 or ny >= H:
+            self.alive = False
+            print(f"Bot {self.id} hit the wall")
+            return
+        self.x = nx
+        self.y = ny
 
 def print_map(land):
     # Print the map, one row per line
