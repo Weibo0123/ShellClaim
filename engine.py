@@ -3,11 +3,16 @@ H = 24
 
 land = [[0] * W for _ in range(H)]
 
-def give_start_land(land, bot_id, cx, cy):
-    # Fill the 3x3 square centred on (cx, cy) with bot_id
-    for x in range(cx - 1, cx + 2):
-        for y in range(cy - 1, cy + 2):
-            land[y][x] = bot_id
+DIRS = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}
+
+class Bot:
+    def __init__(self, bot_id, x, y, direction):
+        self.id = bot_id
+        self.x = x
+        self.y = y
+        self.direction = direction
+        self.alive = True
+
 
 def print_map(land):
     # Print the map, one row per line
