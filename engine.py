@@ -33,16 +33,23 @@ def give_start_land(land, bot_id, cx, cy):
         for y in range(cy - 1, cy + 2):
             land[y][x] = bot_id
 
-def print_map(land):
+def print_map(land, bots):
     # Print the map, one row per line
-    for row in land:
+    for y in range(H):
         line = ""
-        for cell in row:
-            if cell == 0:
+        for x in range(W):
+            letter = ""
+            for bot in bots:
+                if bot.alive and bot.x == x and bot.y == y:
+                    letter = "ABCD"[bot.id - 1]
+            if letter != "":
+                line += letter
+            elif land[y][x] == 0:
                 line += "."
             else:
-                line += str(cell)
+                line += str(land[y][x])
         print(line)
+
 
 give_start_land(land, 1, 4, 4)
 give_start_land(land, 2, 19, 4)
