@@ -27,6 +27,12 @@ class Bot:
         self.x = nx
         self.y = ny
 
+def give_start_land(land, bot_id, cx, cy):
+    # Fill the 3x3 square centred on (cx, cy) with bot_id
+    for x in range(cx - 1, cx + 2):
+        for y in range(cy - 1, cy + 2):
+            land[y][x] = bot_id
+
 def print_map(land):
     # Print the map, one row per line
     for row in land:
