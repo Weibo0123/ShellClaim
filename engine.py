@@ -25,8 +25,7 @@ class Bot:
         nx = self.x + dx
         ny = self.y + dy
         if nx < 0 or nx >= W or ny < 0 or ny >= H:
-            self.alive = False
-            events.append(f"Bot {self.id} hit the wall")
+            eliminate(self, "hit the wall")
             return
         # Leave a tail on the cell we are leaving, unless it is our own land
         if land[self.y][self.x] != self.id:
@@ -124,6 +123,18 @@ def make_frame(tick, bots):
         ],
         "events": list(events),
     }
+
+def eliminate(bot, reason):
+    # Eliminate a bot from the game, mark its land and tail as free and add an event
+    bot.alive = False
+    for y in range(H):
+        for x in range(W):
+            if land[y][x] == bot.id:
+                land[y][x] = 0
+            if tail[y][x] == bot.id:
+                tail[y][x] = 0
+
+    events.append(f"Bot {bot.id} eliminated ({reason})")
 
 bots = [Bot(1, 4, 4, "RIGHT"), Bot(2, 19, 4, "UP")]
 for bot in bots:
