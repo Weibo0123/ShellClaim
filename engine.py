@@ -108,6 +108,18 @@ class Game:
 
         self.events.append(f"Bot {bot.id} eliminated ({reason})")
 
+    def cell_token(self, x, y):
+        result = ""
+        if not self.in_bounds(x, y):
+            return "###"
+        land_owner = self.land_ower(x, y)
+        result += str(land_owner)
+        tail_owner = self.tail_ower(x, y)
+        result += str(tail_owner)
+        has_bot = self.has_bot(x, y)
+        result += str(has_bot)
+        return result
+
     def make_frame(self, tick):
         # Snapshot of the game state
         return {
@@ -121,6 +133,29 @@ class Game:
             ],
             "events": list(self.events),
         }
+
+    def in_bounds(self, x, y):
+        # Return True if the coordinates are inside the map bounds.
+        return (0 <= x < W and 0 <= y < H)
+
+    def land_ower(self, x, y):
+        # Return the id of the landowner at (x, y), or "-" if the cell is unowned.
+        if self.land[y][x] == 0:
+            return "-"
+        return self.land[y][x]
+
+    def tail_ower(self, x, y):
+        # Return the id of the tail owner at (x, y), or "-" if the cell is unowned.
+        if self.tail[y][x] == 0:
+            return "-"
+        return self.tail[y][x]
+
+    def has_bot(self, x, y):
+        # Return the id of the alive bot at (x, y), or "-" if there is none.
+        for bot in self.bots:
+            if bot.alive and bot.x == x and bot.y == y:
+                return bot.id
+        return "-"
 
 class Bot:
     # Everything about bots.
